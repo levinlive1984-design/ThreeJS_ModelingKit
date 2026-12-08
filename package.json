@@ -1,0 +1,14 @@
+{
+  "name": "threejs-modelingkit",
+  "version": "0.1.0-alpha.6",
+  "private": true,
+  "scripts": {
+    "test": "node tests/test_core.cjs",
+    "preflight": "node tests/preflight.cjs",
+    "test:browser": "node tests/browser-qa.cjs",
+    "test:media": "node tests/media-qa.cjs && node tests/media-edge-qa.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}
