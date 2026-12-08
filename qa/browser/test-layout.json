@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "modelId": "table",
+  "values": {
+    "length": 1.2,
+    "depth": 0.6,
+    "thickness": 0.04,
+    "height": 0.75,
+    "leg": 0.05
+  },
+  "parts": [
+    {
+      "id": "top",
+      "name": "桌面",
+      "geometry": "box",
+      "position": [
+        0,
+        0.77,
+        0
+      ],
+      "size": [
+        1.2,
+        0.04,
+        0.6
+      ],
+      "color": "#9a7250",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "opacity": 1,
+      "roughness": 0.65,
+      "metalness": 0,
+      "visible": true,
+      "locked": false,
+      "parent": null
+    },
+    {
+      "id": "fl",
+      "name": "左前桌腳",
+      "geometry": "box",
+      "position": [
+        0.3709522614295119,
+        0.375,
+        0.23999999999999996
+      ],
+      "size": [
+        0.05,
+        0.75,
+        0.05
+      ],
+      "color": "#ff0000",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "opacity": 1,
+      "roughness": 0.65,
+      "metalness": 0,
+      "visible": true,
+      "locked": false,
+      "parent": null
+    },
+    {
+      "id": "fr",
+      "name": "右前桌腳",
+      "geometry": "box",
+      "position": [
+        0.5399999999999999,
+        0.375,
+        0.23999999999999996
+      ],
+      "size": [
+        0.05,
+        0.75,
+        0.05
+      ],
+      "color": "#9a7250",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "opacity": 1,
+      "roughness": 0.65,
+      "metalness": 0,
+      "visible": true,
+      "locked": false,
+      "parent": null
+    },
+    {
+      "id": "rl",
+      "name": "左後桌腳",
+      "geometry": "box",
+      "position": [
+        -0.5399999999999999,
+        0.375,
+        -0.23999999999999996
+      ],
+      "size": [
+        0.05,
+        0.75,
+        0.05
+      ],
+      "color": "#9a7250",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "opacity": 1,
+      "roughness": 0.65,
+      "metalness": 0,
+      "visible": true,
+      "locked": false,
+      "parent": null
+    },
+    {
+      "id": "rr",
+      "name": "右後桌腳",
+      "geometry": "box",
+      "position": [
+        0.5399999999999999,
+        0.375,
+        -0.23999999999999996
+      ],
+      "size": [
+        0.05,
+        0.75,
+        0.05
+      ],
+      "color": "#9a7250",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "opacity": 1,
+      "roughness": 0.65,
+      "metalness": 0,
+      "visible": true,
+      "locked": false,
+      "parent": null
+    }
+  ],
+  "references": [
+    "reference/table-example.svg"
+  ]
+}
