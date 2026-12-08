@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "environment": "Node.js + original Three.js r152 (not a WebGL render)",
+  "checks": [
+    "5 independent table parts",
+    "8 independent fan parts",
+    "parameter dimensions and positions",
+    "custom edits survive parameter change",
+    "JSON roundtrip",
+    "reject cyclic grouping",
+    "reject duplicate IDs",
+    "normalize colors and dimensions",
+    "photo reference validation",
+    "real Three.js bounds",
+    "real Three.js Raycaster",
+    "GLB header & accessors",
+    "GLTF embedded data"
+  ]
+}
