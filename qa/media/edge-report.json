@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "original editor screenshot unchanged",
+    "presentation hides editor and selection, solid",
+    "4K grid PNG dimensions",
+    "auto rotation remains enabled after export",
+    "editor wire, overlay and selection restored",
+    "model state remains identical",
+    "MP4 transparent option disabled",
+    "HTTP MP4 actual WebCodecs route",
+    "native H264 MediaRecorder fallback"
+  ],
+  "route": "已產生 0.17 MB · MP4 · WebCodecs 逐幀",
+  "environment": "Windows Chrome Headless over local static HTTP"
+}

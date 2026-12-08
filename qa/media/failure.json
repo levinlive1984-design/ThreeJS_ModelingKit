@@ -1,0 +1,5 @@
+{
+  "checks": [],
+  "errors": [],
+  "error": "AssertionError [ERR_ASSERTION]: media output button\n    at check (C:\\Users\\user16240\\AppData\\Local\\Temp\\ThreeJS-MediaExport-20261129\\ThreeJS_ModelingKit-main\\tests\\media-qa.cjs:3:88)\n    at C:\\Users\\user16240\\AppData\\Local\\Temp\\ThreeJS-MediaExport-20261129\\ThreeJS_ModelingKit-main\\tests\\media-qa.cjs:5:210"
+}

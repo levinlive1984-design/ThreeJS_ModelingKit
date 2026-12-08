@@ -1,0 +1,27 @@
+{
+  "checks": [
+    "media output button",
+    "settings dialog opens",
+    "transparent.png downloaded",
+    "PNG actual alpha and model",
+    "plain.png downloaded",
+    "opaque PNG",
+    "transparent.gif downloaded",
+    "GIF alpha, exact 30 frames, rotation",
+    "plain.gif downloaded",
+    "opaque GIF rotation",
+    "rotation.mp4 downloaded",
+    "MP4 AVC codec marker",
+    "MP4 decodes and rotates, duration 2s",
+    "rotation.webm downloaded",
+    "WebM EBML",
+    "WebM decodes and rotates",
+    "cancel restores state",
+    "mobile modal fits",
+    "landscape modal fits",
+    "back to editing",
+    "no JS errors"
+  ],
+  "errors": [],
+  "environment": "Windows Chrome Headless, actual WebGL, file URL or KIT_URL"
+}
