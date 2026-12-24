@@ -1,6 +1,13 @@
 ---
 name: threejs-modelingkit
-description: When asked to build an editable Three.js model from reference photos, use the modeling kit, verify Desktop Commander and headless WebGL before modeling, iterate against actual renders, and deliver a self-contained ZIP.
+description: 依參考照片建立可編輯的 Three.js 3D 模型網頁。使用共用工具包、分四關建模並用數字比對照片的大小、比例、顏色，最後交付完整 ZIP。適用任何物件（傢俱、機械、車輛、器皿、建築、公仔化的有機造型）。
 ---
 
-This is a workflow draft, not an installed ChatGPT plugin. On every invocation, classify the task first. New photo-to-3D modeling or major reconstruction requires actual Remote Desktop Commander and successful preflight before modeling; ordinary existing-model parameter/code edits do not require remote access. Read AI_RULES.md, MODEL_CONTRACT.md and REMOTE_DESKTOP_RULES.md. The remote safety rules are mandatory before every remote operation: terminal only; headless Chrome or Playwright; no physical mouse/keyboard, focus stealing, desktop interference, or closing user programs; isolated temporary workspace and browser profile. Close only test processes started by this task. Never attach to the user’s active browser. Enforce environment preflight; call actual available Remote Desktop Commander tools from the host, never assume another plugin is installed. If not available, guide the user through the official setup links in README.md, request the necessary authorization, and recheck. Discover existing Playwright in project/global/npm cache locations before proposing installation; reuse existing Chrome or Edge. Assist with only missing installations after authorization, then rerun the real preflight. Report a concise ready/missing/authorization-needed checklist. Reuse the static kit, including auto-rotate, plain/grid scene, presentation/edit mode and the mandatory presentation media export (default edit, grid and rotation off; viewer-only, no model-state changes). Read MEDIA_EXPORT.md, reuse the complete local vendor encoders and validate using tests/media-qa.cjs and tests/media-edge-qa.cjs; generate model-specific code and assets in an isolated workspace. Run real browser/visual/functional QA; only deliver an accepted release after verification. If any required evidence is absent, label delivery preview. Never send private reference photos or models to shared GitHub or Cloudflare storage. The next integration phase will expose read-only rules and kit metadata via a stateless Workers MCP, without R2 or database bindings.
+1. 先分類任務。新模型或大幅重建走完整四關；修改既有模型只動要求的範圍。
+2. 取得工具包，讀 AI_RULES.md、MODEL_CONTRACT.md、MODELING_GUIDE.md、PHOTO_CHECK.md。先看最接近的 examples/。
+3. 在你自己最順手、已有權限的環境工作（雲端、沙箱或使用者授權的電腦）。只有操作使用者電腦時才需要讀並遵守 REMOTE_DESKTOP_RULES.md。
+4. 只寫 model/model.js；內建零件做不到時，用該模型自己的 KitGeometryFactories / KitMaterialFactories。不改 core/。
+5. 寫 qa/photo-spec.json，照順序執行 node tools/gate.cjs check、看比對圖、accept：粗胚 → 結構 → 造型 → 材質。沒過就只修那一關。
+6. 執行 tests/ 的測試；沒有瀏覽器時用 tests/cloud/。依 MEDIA_EXPORT.md 確認多媒體輸出。
+7. node tools/gate.cjs report，打包完整 ZIP，說明哪些是推測、哪些還要在真實瀏覽器確認。沒測的不可寫成通過。
+8. 使用者的照片與模型不可上傳到共用 GitHub 或 Cloudflare。

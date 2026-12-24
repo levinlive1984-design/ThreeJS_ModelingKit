@@ -1,10 +1,13 @@
 {
   "name": "threejs-modelingkit",
-  "version": "0.1.0-alpha.6",
+  "version": "0.1.0-alpha.7",
   "private": true,
   "scripts": {
-    "test": "node tests/test_core.cjs",
+    "test": "node tests/test_shapes.cjs && node tests/test_rig.cjs && node tests/test_core.cjs && node tests/test_photo.cjs",
     "preflight": "node tests/preflight.cjs",
+    "render": "node tools/render.cjs --views 6",
+    "gate": "node tools/gate.cjs status",
+    "test:cloud": "node tests/cloud/ui-test.cjs",
     "test:browser": "node tests/browser-qa.cjs",
     "test:media": "node tests/media-qa.cjs && node tests/media-edge-qa.cjs"
   },
