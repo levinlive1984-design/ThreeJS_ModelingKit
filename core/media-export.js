@@ -99,7 +99,6 @@ async function recorderExport(r,w,h,n,rate,f){
  }finally{try{if(started){if(rec.state!=='inactive')rec.stop();await done;}}finally{stream.getTracks().forEach(t=>t.stop());}}
  check();if(failure)throw failure;const blob=new Blob(chunks,{type:f==='mp4'?'video/mp4':'video/webm'});if(!blob.size)throw Error('影片編碼未產生資料');return blob;
 }
-function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 start.addEventListener('click',async()=>{
  if(busy||!source)return;
  const f=format.value,bg=background.value,[w,h]=dimensions(),rate=Number(fps.value),s=Number(seconds.value),n=Math.round(s*rate);
@@ -110,7 +109,7 @@ start.addEventListener('click',async()=>{
  if(f==='png')blob=await blobFromCanvas(r.render(0));
  else if(f==='gif')blob=await gifExport(r,w,h,n,rate,bg==='transparent');
  else{try{blob=await videoExport(r,w,h,n,rate,f);route=' · WebCodecs 逐幀';}catch(e){check();message.textContent='原生逐幀編碼不可用，改用瀏覽器即時錄製…';blob=await recorderExport(r,w,h,n,rate,f);route=' · 即時錄製備援';}}
- check();download(blob,source.name+'-'+bg+(f==='png'?'':'-360')+'.'+f);progress.value=1;message.textContent='已產生 '+(blob.size/1048576).toFixed(2)+' MB · '+f.toUpperCase()+route;
+ check();const saved=await KitHost.save(source.name+'-'+bg+(f==='png'?'':'-360')+'.'+f,blob);progress.value=1;message.textContent=saved?.ok===false?saved.message||'未儲存':'已產生 '+(blob.size/1048576).toFixed(2)+' MB · '+f.toUpperCase()+route;
  }catch(e){message.textContent=e.name==='AbortError'?'已取消':'輸出失敗：'+e.message;}
  finally{r?.dispose();busy=false;start.disabled=false;close.disabled=false;close.textContent='關閉';controls.forEach(el=>el.disabled=false);if(closeWhenDone){dialog.close();source=null;}}
 });

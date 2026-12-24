@@ -12,3 +12,6 @@ body.presentation-mode .viewtools button{background:transparent;color:#343c35;bo
 body.presentation-mode .viewtools button[aria-pressed=true]{background:#35463a;color:#fff}
 body.presentation-mode .viewtools button:hover{border-color:#8b978b}
 @media(max-width:760px){#presentation{font-size:10px;padding:7px 6px}body.presentation-mode .viewtools{bottom:10px}}
+
+/* 只有不能用瀏覽器內建詢問視窗的平台（例如 Claude 網頁）才會出現 */
+.kit-ask{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);padding:16px;width:min(320px,calc(100vw - 32px))}.kit-ask::backdrop{background:#0008}.kit-ask strong{display:block;margin-bottom:10px}.kit-ask button{margin:4px 6px 4px 0;min-height:40px;padding:8px 14px}
