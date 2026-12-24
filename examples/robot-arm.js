@@ -1,0 +1,25 @@
+/* 關節機械：六軸手臂。示範串接關節、兩端對準的氣壓缸（aim）、跟著關節走的軟管（in/at）、連動夾爪、四連桿（meet） */
+window.ModelingKitModels=[{id:'robot-arm',name:'機械手臂',reference:[],note:'通用造型，非照片重建',fields:[
+ {key:'base',label:'底座旋轉 (°)',min:-170,max:170,step:1,value:25},{key:'shoulder',label:'肩關節 (°)',min:-20,max:75,step:1,value:28},{key:'elbow',label:'肘關節 (°)',min:15,max:135,step:1,value:82},{key:'wrist',label:'腕關節 (°)',min:-90,max:90,step:1,value:36},{key:'grip',label:'夾爪張開 (m)',min:.005,max:.06,step:.001,value:.04},{key:'upper',label:'上臂長度 (m)',min:.35,max:.6,step:.01,value:.45},{key:'hue',label:'主色 色相 (°)',min:0,max:360,step:1,value:24}],
+build(p,k){const main=k.seen(k.hsl(p.hue,88,50)),dark='#2a2f33',steel='#9aa3a9',U=p.upper,F=.38,bolt=(r,n,y,x=0)=>({type:'cylinder',r:.007,h:.01,axis:'x',at:[x,y+r,0],seg:6,repeat:{radial:'x',count:n,center:[0,y,0]}});return [
+ {id:'foot',name:'底板',shape:{type:'extrude',plane:'xz',outline:{super:[.42,.42,5]},depth:.03,bevel:.005,at:[0,.015,0]},color:dark,mat:'castiron'},
+ {id:'foot-bolts',name:'底板螺栓',shape:{type:'cylinder',r:.014,h:.014,seg:6,at:[.165,.036,.165],repeat:{radial:'y',count:4}},color:steel,mat:'metal'},
+ {id:'pedestal',name:'底座',shape:{type:'lathe',profile:[[.15,.03],[.15,.07],[.12,.1],[.115,.17]],seg:56},color:main,mat:'paint'},
+ {id:'turret',name:'轉盤（關節）',at:[0,.17,0],joint:{type:'hinge',axis:'y',value:p.base}},
+ {id:'yoke',name:'肩部座',parent:'turret',shape:{type:'set',items:[{type:'cylinder',r:.125,h:.05,at:[0,.025,0],bevel:.008,seg:56},{type:'extrude',plane:'zy',outline:{points:[[-.12,.04],[.11,.04],[.08,.2,.07],[-.08,.2,.07]]},depth:.035,bevel:.005,at:[.09,0,0]},{type:'extrude',plane:'zy',outline:{points:[[-.12,.04],[.11,.04],[.08,.2,.07],[-.08,.2,.07]]},depth:.035,bevel:.005,at:[-.09,0,0]}]},color:main,mat:'paint'},
+ {id:'shoulder',name:'上臂（關節）',parent:'turret',at:[0,.14,0],joint:{type:'hinge',axis:'x',value:p.shoulder}},
+ {id:'upper',name:'上臂本體',parent:'shoulder',shape:{type:'loft',axis:'y',sections:[{pos:-.07,size:[.09,.05]},{pos:-.05,size:[.12,.12],n:3},{pos:.03,size:[.12,.14],n:4},{pos:U*.5,size:[.09,.1],n:4},{pos:U-.03,size:[.1,.11],n:4},{pos:U+.045,size:[.09,.09],n:3},{pos:U+.06,size:[.07,.04]}]},color:main,mat:'paint'},
+ {id:'shoulder-motor',name:'肩馬達',parent:'shoulder',shape:{type:'set',items:[{type:'cylinder',r:.055,h:.27,axis:'x',bevel:.008},bolt(.04,6,0,.137)]},color:dark,mat:'metal'},
+ {id:'elbow',name:'前臂（關節）',parent:'shoulder',at:[0,U,0],joint:{type:'hinge',axis:'x',value:p.elbow}},
+ {id:'elbow-motor',name:'肘馬達',parent:'elbow',shape:{type:'cylinder',r:.045,h:.2,axis:'x',bevel:.008},color:dark,mat:'metal'},
+ {id:'fore',name:'前臂本體',parent:'elbow',shape:{type:'loft',axis:'y',sections:[{pos:-.06,size:[.07,.05]},{pos:-.04,size:[.1,.1],n:3},{pos:.05,size:[.1,.1],n:4},{pos:F-.06,size:[.065,.065]},{pos:F-.03,size:[.065,.065]}]},color:main,mat:'paint'},
+ {id:'wrist',name:'手腕（關節）',parent:'elbow',at:[0,F,0],joint:{type:'hinge',axis:'x',value:p.wrist}},
+ {id:'wrist-body',name:'手腕本體',parent:'wrist',shape:{type:'set',items:[{type:'cylinder',r:.034,h:.09,axis:'x',bevel:.005},{type:'cylinder',r:.03,h:.07,at:[0,.045,0],bevel:.004},{type:'box',size:[.15,.03,.05],r:.006,at:[0,.09,0]}]},color:dark,mat:'metal'},
+ {id:'finger',name:'夾爪',parent:'wrist',at:[.008,.1,0],joint:{type:'slide',axis:'x',value:p.grip},mirror:{axis:'x',suffix:'-r',names:['左','右']}},
+ {id:'finger-body',name:'夾爪指片',parent:'finger',shape:{type:'extrude',outline:[[0,0],[.022,0],[.026,.06],[.012,.12],[0,.12],[0,.075],[.01,.06]],depth:.034,bevel:.002},color:steel,mat:'metal'},
+ {id:'finger-pad',name:'止滑墊',parent:'finger',at:[-.002,.1,0],shape:{type:'box',size:[.005,.035,.03]},color:'#141618',mat:'rubber'},
+ {id:'cyl',name:'平衡氣壓缸（缸筒）',parent:'turret',at:[0,.075,-.1],joint:{type:'aim',to:{in:'shoulder',at:[0,.2,-.075]},pin:'x',stroke:[.17,.40]}},
+ {id:'cyl-barrel',name:'缸筒',parent:'cyl',shape:{type:'set',items:[{type:'cylinder',r:.02,h:.16,axis:'z',at:[0,0,.09],bevel:.003},{type:'cylinder',r:.016,h:.05,axis:'x'}]},color:dark,mat:'metal'},
+ {id:'rod',name:'平衡氣壓缸（活塞桿）',parent:'shoulder',at:[0,.2,-.075],joint:{type:'aim',to:{in:'turret',at:[0,.075,-.1]},pin:'x'}},
+ {id:'rod-body',name:'活塞桿',parent:'rod',shape:{type:'set',items:[{type:'cylinder',r:.009,h:.235,axis:'z',at:[0,0,.1175]},{type:'cylinder',r:.015,h:.04,axis:'x'}]},color:'#c9d0d4',mat:'chrome'},
+ {id:'hose',name:'肘部軟管',parent:'shoulder',shape:{type:'tube',r:.009,points:[{in:'shoulder',at:[.03,U*.52,-.045]},{in:'shoulder',at:[.045,U*.66,-.10]},{in:'shoulder',at:[.05,U-.02,-.115]},{in:'elbow',at:[.05,.03,-.115]},{in:'elbow',at:[.045,.14,-.075]},{in:'elbow',at:[.02,.21,-.03]}]},color:'#131517',mat:'rubber'}];}}];

@@ -1,0 +1,32 @@
+{
+ "stages": {
+  "blockout": {
+   "checked": "8d03cbe9553e4c46",
+   "ok": true,
+   "accepted": true,
+   "note": "杯、盤、湯匙位置都對上，把手略偏左",
+   "time": "2026-12-24T10:50:52.697Z"
+  },
+  "structure": {
+   "checked": "8d03cbe9553e4c46",
+   "ok": true,
+   "accepted": true,
+   "note": "沒有懸空部件，把手接在杯身上",
+   "time": "2026-12-24T10:50:58.833Z"
+  },
+  "form": {
+   "checked": "8d03cbe9553e4c46",
+   "ok": true,
+   "accepted": true,
+   "note": "杯口圓唇與把手彎度相近，匙斗比照片平",
+   "time": "2026-12-24T10:52:40.479Z"
+  },
+  "material": {
+   "checked": "8d03cbe9553e4c46",
+   "ok": true,
+   "accepted": true,
+   "note": "紅釉、奶白內壁、咖啡色都接近；湯匙沒有反光倒影，顏色偏灰",
+   "time": "2026-12-24T10:52:52.897Z"
+  }
+ }
+}

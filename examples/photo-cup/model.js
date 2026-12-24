@@ -1,0 +1,12 @@
+/* 照片重建範例：照片見 reference/coffee.png（CC0，攝影 Rachel Michetti，取自 scikit-image 範例圖）。四關檢查紀錄在 qa/。 */
+window.ModelingKitModels=[{id:'espresso',name:'濃縮咖啡杯組',reference:['reference/coffee.png'],note:'單張照片估算；公尺數以一般濃縮杯推估',fields:[{key:'rim',label:'杯口半徑 (m)',min:.03,max:.05,step:.0005,value:.042},{key:'height',label:'杯高 (m)',min:.04,max:.08,step:.0002,value:.0664},{key:'plate',label:'盤半徑 (m)',min:.05,max:.1,step:.0005,value:.0795},{key:'handle',label:'把手方向 (°)',min:-180,max:180,step:1,value:-32},{key:'sx',label:'湯匙左右 (m)',min:0,max:.06,step:.0002,value:.0382},{key:'sz',label:'湯匙前後 (m)',min:0,max:.06,step:.0002,value:.033},{key:'sa',label:'湯匙方向 (°)',min:-60,max:60,step:.2,value:-3.2},{key:'fill',label:'咖啡高度',min:.2,max:.85,step:.01,value:.43}],
+build(p,k){const R=p.rim,H=p.height,b=.0125,w=.0062,G='#888888';return [
+{id:'saucer',name:'盤',shape:{type:'lathe',smooth:true,wall:.0032,seg:80,profile:[[p.plate*.42,0],[p.plate*.46,.002],[p.plate*.7,.0065],[p.plate,.0135]]},color:'#5f130f',mat:'ceramic'},
+{id:'cup',name:'杯',at:[0,b,0],joint:{type:'hinge',axis:'y',value:p.handle}},
+{id:'cup-body',name:'杯身外層',parent:'cup',shape:{type:'lathe',smooth:true,wall:.003,seg:80,profile:[[R*.5,-.008],[R*.62,0],[R*.86,H*.35],[R*.985,H*.75],[R*.998,H*.955]]},color:'#48100c',mat:'ceramic'},
+{id:'cup-inner',name:'杯口與內壁',parent:'cup',shape:{type:'lathe',smooth:true,seg:80,profile:[[R*.45,.002],[R*.8,H*.35],[R*.99,H*.952],[R*.99,H*.952],[R*.985,H*.985],[R-w*.5,H],[R-w*.93,H*.985],[R-w*1.05,H*.94],[R*.80,H*.55],[R*.66,H*.25],[0,H*.12],[0,H*.12],[0,.002]]},color:'#967b63',mat:'ceramic'},
+{id:'coffee',name:'咖啡液面',parent:'cup',shape:{type:'cylinder',r:R*(.62+.21*p.fill/.6),h:.001,at:[0,H*p.fill,0]},color:'#824c17',mat:'gloss'},
+{id:'handle',name:'把手',parent:'cup',shape:{type:'tube',section:{super:[.0135,.0075,3]},r:1,points:[[0,H*.66,R*.88],[0,H*.66,R*1.30],[0,H*.48,R*1.52],[0,H*.24,R*1.34],[0,H*.2,R*.72]]},color:'#48100c',mat:'ceramic'},
+{id:'spoon',name:'湯匙',at:[p.sx,.0165,p.sz],rot:[0,p.sa,0],joint:{type:'fixed'}},
+{id:'spoon-bowl',name:'湯匙斗',parent:'spoon',shape:{type:'patch',thickness:.0012,grid:[-1,-.8,-.4,0,.4,.8,1].map(a=>[-1,-.6,0,.6,1].map(c=>{const w=.0152*Math.sqrt(Math.max(.03,1-a*a));return [c*w,-.004*(1-a*a)*(1-c*c)+.002,a*.0185];}))},color:'#4a4038',mat:'chrome'},
+{id:'spoon-stem',name:'湯匙柄',parent:'spoon',shape:{type:'tube',section:{super:[1,.28,3]},r:[.006,.005,.0055,.008],points:[[0,.003,-.017],[.001,.009,-.035],[.002,.015,-.065],[.002,.018,-.094]]},color:'#4a4038',mat:'chrome'}];}}];
