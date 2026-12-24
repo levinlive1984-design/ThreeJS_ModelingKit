@@ -1,3 +1,4 @@
+# 選用腳本，只適用內建範例「木製桌子」；其他模型請用 node tests/browser-qa.cjs
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json, struct, os, re
@@ -16,7 +17,7 @@ with sync_playwright() as pw:
             page.add_script_tag(content=(base/src).read_text())
             if src=='vendor/three.min.js':page.add_script_tag(content='THREE.WebGLRenderer=class{constructor({canvas}){this.canvas=canvas;this.capabilities={isWebGL2:false};this.info={render:{triangles:0}};this.shadowMap={enabled:false}}setClearColor(v){this.clearColor=new THREE.Color(v)}getClearColor(c){return c.copy(this.clearColor)}setPixelRatio(){}setSize(w,h){this.canvas.width=w;this.canvas.height=h;}render(scene,camera){scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);}}')
     else:page.goto(url)
-    page.wait_for_function('window.ModelingKit');page.wait_for_timeout(300)
+    page.wait_for_function('window.ModelingKit');assert page.evaluate('ModelingKit.getState().modelId')=='table','此腳本只適用內建範例桌子，其他模型請用 node tests/browser-qa.cjs';page.wait_for_timeout(300)
     if not mock:check('real WebGL triangles',page.evaluate('ModelingKit.getDiagnostics().triangles')>0)
     diag=page.evaluate('ModelingKit.getDiagnostics()');page.screenshot(path=str(qa/'01-table.png'))
     # New viewer controls are independent of model data and wireframe.
